@@ -1,0 +1,40 @@
+Q41: Write a program to swap the first and last digit of a number.
+
+/*
+Sample Test Cases:
+Input 1:
+1234
+Output 1:
+4231
+
+Input 2:
+1001
+Output 2:
+1001
+
+*/
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int n, digits = 0;
+    
+    scanf("%d", &n);
+    
+    int temp = n;
+    while (temp != 0) {
+        digits++;
+        temp /= 10;
+    }
+    
+    int power = (int)pow(10, digits - 1);
+    int firstDigit = n / power;
+    int lastDigit = n % 10;
+    int middle = (n % power) / 10;
+    
+    int result = lastDigit * power + middle * 10 + firstDigit;
+    
+    printf("%d\n", result);
+    
+    return 0;
+}
